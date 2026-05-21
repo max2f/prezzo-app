@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confronto Prezzi</title>
+</head>
+<body>
+  <h2>Calcolo Prezzo €/kg</h2>
+
+  <input id="quantita" placeholder="quantità (es. 250)">
+  <select id="unita">
+    <option value="g">g</option>
+    <option value="kg">kg</option>
+  </select>
+  <input id="costo" placeholder="€">
+  <button onclick="calcola()">Calcola</button>
+
+  <p id="risultato"></p>
+
+  <script>
+    function calcola() {
+      let q = parseFloat(document.getElementById("quantita").value);
+      let c = parseFloat(document.getElementById("costo").value);
+      let u = document.getElementById("unita").value;
+
+      if (u === "g") q = q / 1000;
+
+      let prezzo = c / q;
+
+      document.getElementById("risultato").innerText =
+        prezzo.toFixed(2) + " €/kg";
+    }
+  </script>
+</body>
+</html>
